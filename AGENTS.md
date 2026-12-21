@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep narrative validation in `src/lib/adventure-schema.ts`, session transitions in `adventure-state.ts`, and model access in `adventure-ai.server.ts`; this separates browser state, story rules, and privileged AI calls.
