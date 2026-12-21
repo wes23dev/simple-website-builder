@@ -27,7 +27,7 @@ export function ErrorState({ message, onRetry, disabled = false }: ErrorStatePro
         size="sm"
         disabled={disabled}
         onClick={onRetry}
-        className="mt-4 rounded-full border-destructive/30 bg-card px-4 text-destructive hover:bg-destructive/10"
+        className="mt-4 min-h-11 rounded-full border-destructive/30 bg-card px-4 text-destructive hover:bg-destructive/10"
       >
         <RotateCcw aria-hidden="true" />
         Tentar novamente

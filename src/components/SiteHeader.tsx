@@ -24,7 +24,7 @@ export function SiteHeader({ onStart, storyLabel }: SiteHeaderProps) {
             <Button
               type="button"
               variant="ghost"
-              className="rounded-full px-3 text-sm font-semibold text-primary hover:bg-secondary/60 sm:px-5"
+              className="min-h-11 rounded-full px-3 text-sm font-semibold text-primary hover:bg-secondary/60 sm:px-5"
               onClick={onStart}
             >
               Começar aventura

@@ -132,7 +132,7 @@ export function ThemeForm({ onStart, isLoading, error }: ThemeFormProps) {
               type="button"
               disabled={isLoading}
               onClick={() => chooseSuggestion(suggestion)}
-              className="rounded-full border border-border bg-background px-3.5 py-2 text-left font-sans text-xs leading-5 text-muted-foreground transition-colors hover:border-primary/45 hover:bg-secondary/55 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+              className="min-h-11 rounded-full border border-border bg-background px-3.5 py-2 text-left font-sans text-xs leading-5 text-muted-foreground transition-colors hover:border-primary/45 hover:bg-secondary/55 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
             >
               {suggestion}
             </button>
