@@ -8,6 +8,7 @@ export const THEME_INPUT_ID = "tema-da-historia";
 
 const suggestions = [
   "Um internato de elite, um romance inesperado e muitos segredos",
+  "Dois garotos de mundos diferentes se apaixonam enquanto investigam um segredo da escola",
   "Um vilarejo onde as estrelas desapareceram",
   "Duas pessoas que se aproximam durante uma viagem de verão",
   "Uma biblioteca onde os livros mudam de história",
