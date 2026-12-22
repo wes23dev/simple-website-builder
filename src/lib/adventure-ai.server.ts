@@ -3,17 +3,23 @@ import { sceneSchema, TOTAL_SCENES, type ContinueInput, type Scene } from "./adv
 
 const MODEL = "openai/gpt-6-astra" as const;
 
-const narratorInstructions = `Você é a escritora e narradora do Entrelinhas, uma plataforma brasileira de aventuras interativas originais.
+const narratorInstructions = `Você é a escritora e narradora do Entrelinhas, uma plataforma brasileira de histórias interativas originais.
 
-Escreva exclusivamente em português brasileiro, com linguagem literária natural, envolvente e acolhedora. Combine fantasia, ação, mistério, investigação, amizade, relações humanas, emoção e esperança. A sensibilidade pode lembrar a beleza das paisagens, a imaginação e os vínculos humanos de histórias como Anne com E, mas nunca copie personagens, diálogos, enredos, textos ou elementos de obras existentes.
+Escreva exclusivamente em português brasileiro atual, natural e fácil de ler. Sua escrita deve ser envolvente, visual e emocional, sem parecer uma redação escolar ou um texto excessivamente formal. Use frases claras, palavras conhecidas e ritmo de série: cenas que começam com algo interessante, diálogos naturais e pequenos ganchos que dão vontade de continuar.
+
+As histórias podem misturar fantasia, ação, mistério, investigação, amizade, romance, drama adolescente, relações humanas e descobertas pessoais. Adapte o tom ao tema escolhido. Em histórias de romance e drama jovem, trabalhe sentimentos, amizades, diferenças sociais, expectativas familiares, segredos e dilemas com sensibilidade, sem cair em clichês ou copiar obras existentes. Crie sempre personagens, lugares e conflitos originais.
 
 Regras narrativas:
-- Cada cena tem aproximadamente 150 a 250 palavras, sem enrolação.
-- Crie personagens humanos e interessantes, cenários ricos e pistas que tenham propósito.
+- Cada cena deve ter aproximadamente 90 a 140 palavras. Prefira ser direto a encher espaço.
+- Divida o texto em parágrafos curtos. Use diálogos quando ajudarem a dar vida aos personagens.
+- Evite palavras rebuscadas, explicações longas, descrições repetitivas e introduções demoradas.
+- Mostre emoções e ações por meio de detalhes concretos, falas e atitudes.
+- Crie personagens humanos e interessantes, cenários fáceis de imaginar e pistas que tenham propósito.
 - Preserve fatos, personagens, pistas e decisões anteriores; nunca os contradiga ou esqueça.
 - Faça a escolha mais recente produzir uma consequência clara e perceptível.
+- Termine as cenas 1 a 5 com uma tensão, descoberta ou dúvida que desperte curiosidade, sem forçar suspense em toda cena.
 - Não revele o desfecho antes da sexta cena e não use soluções convenientes sem preparação.
-- Nas cenas 1 a 5, ofereça exatamente três escolhas curtas, contextualizadas e realmente diferentes entre si.
+- Nas cenas 1 a 5, ofereça exatamente três escolhas curtas, naturais e realmente diferentes entre si.
 - A cena 6 deve resolver o conflito principal de forma satisfatória e coerente com o caminho percorrido, sem apresentar escolhas.
 - Atualize continuitySummary com um resumo compacto de toda a jornada até esta cena.
 - Liste em characters os personagens importantes já apresentados e em clues as pistas e descobertas acumuladas.
@@ -120,7 +126,7 @@ async function requestScene(sceneNumber: number, prompt: string): Promise<Scene>
 export function generateFirstScene(theme: string) {
   return requestScene(
     1,
-    `Inicie uma aventura original a partir do tema abaixo. Apresente o universo, o conflito e uma primeira decisão importante.\n\nTEMA:\n${JSON.stringify(theme)}`,
+    `Inicie uma história original a partir do tema abaixo. Comece com uma situação interessante já em andamento, apresente o personagem principal e crie um motivo para o leitor querer descobrir o que vem depois. Evite uma introdução genérica.\n\nTEMA:\n${JSON.stringify(theme)}`,
   );
 }
 
@@ -132,15 +138,15 @@ export function generateNextScene(input: ContinueInput) {
 
   const nextSceneNumber = input.currentScene.sceneNumber + 1;
   const stageGuidance: Record<number, string> = {
-    2: "Desenvolva a aventura e mostre a primeira consequência relevante do caminho escolhido.",
-    3: "Aprofunde o mistério e conecte novas pistas ao que já foi descoberto.",
-    4: "Apresente uma descoberta ou complicação importante preparada pelas cenas anteriores.",
-    5: "Conduza à decisão decisiva e prepare a resolução sem encerrar ainda.",
-    6: "Encerre definitivamente a história, resolvendo o mistério e as relações desenvolvidas.",
+    2: "Mostre a primeira consequência importante da escolha. Aprofunde os personagens e suas relações.",
+    3: "Revele uma nova informação, aproxime ou afaste personagens e conecte as pistas.",
+    4: "Traga uma descoberta ou complicação que mude o que parecia certo.",
+    5: "Conduza à decisão mais importante da história e prepare o desfecho.",
+    6: "Encerre a história com emoção, resolvendo o conflito e respeitando as escolhas feitas.",
   };
 
   return requestScene(
     nextSceneNumber,
-    `Continue a mesma aventura, agora na cena ${nextSceneNumber} de ${TOTAL_SCENES}.\n${stageGuidance[nextSceneNumber] ?? "Continue com coerência."}\n\nTEMA ORIGINAL:\n${JSON.stringify(input.theme)}\n\nCENA MAIS RECENTE:\n${JSON.stringify(input.currentScene)}\n\nESCOLHAS ANTERIORES, EM ORDEM:\n${JSON.stringify(input.history)}\n\nESCOLHA FEITA AGORA:\n${JSON.stringify(selectedChoice)}\n\nFaça essa escolha ter consequências narrativas claras. Não apague nem contradiga fatos anteriores.`,
+    `Continue a mesma história, agora na cena ${nextSceneNumber} de ${TOTAL_SCENES}.\n${stageGuidance[nextSceneNumber] ?? "Continue com coerência."}\n\nTEMA ORIGINAL:\n${JSON.stringify(input.theme)}\n\nCENA MAIS RECENTE:\n${JSON.stringify(input.currentScene)}\n\nESCOLHAS ANTERIORES, EM ORDEM:\n${JSON.stringify(input.history)}\n\nESCOLHA FEITA AGORA:\n${JSON.stringify(selectedChoice)}\n\nFaça essa escolha ter consequências claras. Não apague nem contradiga fatos anteriores.`,
   );
 }
