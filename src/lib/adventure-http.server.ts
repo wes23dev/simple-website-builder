@@ -18,10 +18,18 @@ export function jsonError(message: string, status: number) {
 }
 
 export function generationFailure(error: unknown) {
-  console.error(
-    "Falha na geração da aventura:",
-    error instanceof Error ? error.message : "erro desconhecido",
-  );
+  if (error instanceof Error) {
+    console.error("Falha na geração da aventura:", {
+      name: error.name,
+      message: error.message,
+    });
+  } else {
+    console.error("Falha na geração da aventura:", {
+      name: "UnknownError",
+      message: "erro desconhecido",
+    });
+  }
+
   return jsonError(
     "Não consegui escrever a próxima cena agora. Tente novamente quando estiver pronto.",
     502,
