@@ -14,9 +14,9 @@ function makeScene(sceneNumber: number): Scene {
     choices: isEnding
       ? []
       : [
-          { id: "choice_1", text: "Investigar a luz da estação." },
-          { id: "choice_2", text: "Conversar com os moradores." },
-          { id: "choice_3", text: "Seguir pela floresta." },
+          { id: "choice_1", text: "Investigar a luz da estação.", impact: "Descobrir uma pista, mas chamar a atenção de alguém." },
+          { id: "choice_2", text: "Conversar com os moradores.", impact: "Ganhar a confiança dos moradores e ouvir um rumor." },
+          { id: "choice_3", text: "Seguir pela floresta.", impact: "Chegar a um local isolado e perder contato com o grupo." },
         ],
     isEnding,
   };
@@ -69,7 +69,7 @@ describe("Validação da aventura", () => {
       currentScene: makeScene(2),
       choiceId: "choice_1",
       history: [
-        { sceneNumber: 2, choiceId: "choice_1", choiceText: "Investigar a luz da estação." },
+        { sceneNumber: 1, choiceId: "choice_1", choiceText: "Investigar a luz da estação.", impact: "Descobrir uma pista, mas chamar a atenção de alguém." },
       ],
     };
     expect(continueInputSchema.safeParse(input).success).toBe(false);
