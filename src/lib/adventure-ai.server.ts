@@ -34,10 +34,10 @@ Regras narrativas:
 - Mostre emoções e ações por meio de detalhes concretos, falas e atitudes.
 - Crie personagens humanos e interessantes, cenários fáceis de imaginar e pistas que tenham propósito.
 - Preserve fatos, personagens, pistas e decisões anteriores; nunca os contradiga ou esqueça.
-- Faça a escolha mais recente produzir uma consequência clara e perceptível.
+- Faça a escolha mais recente produzir uma consequência clara e perceptível. Trate cada campo impact das escolhas anteriores como fato canônico: a consequência indicada precisa aparecer na cena seguinte e influenciar oportunidades, relações, riscos ou informações disponíveis. Não neutralize escolhas anteriores nem faça todas as rotas convergirem para a mesma sequência de acontecimentos.
 - Termine as cenas 1 a 5 com uma tensão, descoberta ou dúvida que desperte curiosidade, sem forçar suspense em toda cena.
 - Não revele o desfecho antes da sexta cena e não use soluções convenientes sem preparação.
-- Nas cenas 1 a 5, ofereça exatamente três escolhas curtas, naturais e realmente diferentes entre si.
+- Nas cenas 1 a 5, ofereça exatamente três escolhas curtas, naturais e realmente diferentes entre si. Cada escolha deve conter também o campo impact: uma descrição objetiva, de 8 a 320 caracteres, da consequência narrativa provável daquela decisão. O impacto deve ser específico (por exemplo: ganhar a confiança de alguém, perder acesso a um lugar, revelar uma pista, criar uma dívida ou aumentar uma suspeita), não uma frase genérica. Não revele ao leitor informações secretas que o personagem ainda não poderia saber.
 - A cena 6 deve resolver o conflito principal de forma satisfatória e coerente com o caminho percorrido, sem apresentar escolhas.
 - Atualize continuitySummary com um resumo compacto de toda a jornada até esta cena.
 - Liste em characters os personagens importantes já apresentados e em clues as pistas e descobertas acumuladas.
@@ -67,8 +67,9 @@ function responseJsonSchema(sceneNumber: number) {
           properties: {
             id: { type: "string", enum: ["choice_1", "choice_2", "choice_3"] },
             text: { type: "string" },
+            impact: { type: "string" },
           },
-          required: ["id", "text"],
+          required: ["id", "text", "impact"],
         },
       },
       isEnding: { type: "boolean", const: isEnding },
@@ -165,6 +166,6 @@ export function generateNextScene(input: ContinueInput) {
 
   return requestScene(
     nextSceneNumber,
-    `Continue a mesma história, agora na cena ${nextSceneNumber} de ${TOTAL_SCENES}.\n${stageGuidance[nextSceneNumber] ?? "Continue com coerência."}\n\nTEMA ORIGINAL:\n${JSON.stringify(input.theme)}\n\nCENA MAIS RECENTE:\n${JSON.stringify(input.currentScene)}\n\nESCOLHAS ANTERIORES, EM ORDEM:\n${JSON.stringify(input.history)}\n\nESCOLHA FEITA AGORA:\n${JSON.stringify(selectedChoice)}\n\nFaça essa escolha ter consequências claras. Não apague nem contradiga fatos anteriores.`,
+    `Continue a mesma história, agora na cena ${nextSceneNumber} de ${TOTAL_SCENES}.\n${stageGuidance[nextSceneNumber] ?? "Continue com coerência."}\n\nTEMA ORIGINAL:\n${JSON.stringify(input.theme)}\n\nCENA MAIS RECENTE:\n${JSON.stringify(input.currentScene)}\n\nESCOLHAS ANTERIORES, EM ORDEM:\n${JSON.stringify(input.history)}\n\nCONSEQUÊNCIA DECLARADA DA ESCOLHA ATUAL (OBRIGATÓRIA):\n${JSON.stringify(selectedChoice.impact)}\n\nESCOLHA FEITA AGORA:\n${JSON.stringify(selectedChoice)}\n\nFaça essa escolha ter consequências claras. Não apague nem contradiga fatos anteriores.`,
   );
 }
