@@ -374,3 +374,73 @@
   from { transform: scale(1); }
   to { transform: scale(1.035); }
 }
+
+
+/* Atmosferas sutis mudam conforme o gênero indicado no tema da aventura. */
+.story-atmosphere {
+  z-index: 0;
+  opacity: 0.42;
+}
+
+.story-particle {
+  position: absolute;
+  display: block;
+  left: var(--particle-x, 50%);
+  top: var(--particle-y, 50%);
+  opacity: 0;
+  animation: story-particle-float var(--particle-duration, 14s) ease-in-out infinite;
+  animation-delay: var(--particle-delay, 0s);
+}
+
+.story-particle:nth-child(1) { --particle-x: 8%; --particle-y: 18%; --particle-delay: -2s; }
+.story-particle:nth-child(2) { --particle-x: 22%; --particle-y: 72%; --particle-delay: -8s; }
+.story-particle:nth-child(3) { --particle-x: 38%; --particle-y: 34%; --particle-delay: -5s; }
+.story-particle:nth-child(4) { --particle-x: 56%; --particle-y: 82%; --particle-delay: -11s; }
+.story-particle:nth-child(5) { --particle-x: 72%; --particle-y: 22%; --particle-delay: -4s; }
+.story-particle:nth-child(6) { --particle-x: 88%; --particle-y: 58%; --particle-delay: -9s; }
+.story-particle:nth-child(7) { --particle-x: 14%; --particle-y: 48%; --particle-delay: -6s; }
+.story-particle:nth-child(8) { --particle-x: 64%; --particle-y: 46%; --particle-delay: -1s; }
+.story-particle:nth-child(9) { --particle-x: 92%; --particle-y: 88%; --particle-delay: -12s; }
+
+.story-atmosphere--romance .story-particle::before {
+  content: "✿";
+  color: var(--terracotta);
+  font-family: Georgia, serif;
+  font-size: clamp(0.65rem, 1.2vw, 1rem);
+}
+.story-atmosphere--romance .story-particle:nth-child(3n)::before { content: "♡"; }
+
+.story-atmosphere--mystery .story-particle {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--foreground);
+  filter: blur(0.5px);
+}
+.story-atmosphere--mystery .story-particle:nth-child(3n) {
+  width: 5px;
+  height: 5px;
+  filter: blur(1.5px);
+}
+
+.story-atmosphere--fantasy .story-particle::before {
+  content: "✧";
+  color: var(--terracotta);
+  font-size: 0.9rem;
+}
+.story-atmosphere--fantasy .story-particle:nth-child(2n)::before { content: "✦"; }
+
+.story-atmosphere--adventure .story-particle::before {
+  content: "❧";
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+.story-atmosphere--adventure .story-particle:nth-child(2n)::before { content: "·"; }
+
+@keyframes story-particle-float {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) rotate(-12deg); }
+  18% { opacity: 0.55; }
+  52% { opacity: 0.32; transform: translate3d(9px, -16px, 0) rotate(12deg); }
+  82% { opacity: 0.45; }
+  100% { opacity: 0; transform: translate3d(-5px, -30px, 0) rotate(22deg); }
+}
