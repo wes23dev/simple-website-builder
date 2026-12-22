@@ -7,6 +7,7 @@ import { NarrativeContent } from "./NarrativeContent";
 import { ChoiceCard } from "./ChoiceCard";
 import { LoadingState } from "./LoadingState";
 import { ErrorState } from "./ErrorState";
+import { StoryAtmosphere } from "./StoryAtmosphere";
 
 interface AdventurePageProps {
   session: AdventureSession;
@@ -33,8 +34,9 @@ export function AdventurePage({
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader storyLabel={session.theme} />
-      <main className="paper-texture">
-        <div className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+      <main className="paper-texture relative isolate overflow-hidden">
+        <StoryAtmosphere theme={session.theme} />
+        <div className="relative z-10 mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
           <SceneHeader sceneNumber={scene.sceneNumber} />
           <article key={scene.sceneNumber} className="story-enter book-chapter">
             <p className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
