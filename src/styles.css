@@ -158,7 +158,60 @@
 }
 
 .story-enter {
-  animation: story-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: story-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.story-prose p {
+  text-wrap: pretty;
+}
+
+.story-opening::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  color: var(--terracotta);
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  font-weight: 600;
+  line-height: 0.78;
+}
+
+.story-dialogue {
+  text-wrap: pretty;
+}
+
+.story-atmosphere {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.5;
+}
+
+.story-atmosphere::before,
+.story-atmosphere::after {
+  position: absolute;
+  color: color-mix(in oklab, var(--terracotta) 48%, transparent);
+  font-family: Georgia, serif;
+  content: "✧";
+  animation: story-drift 9s ease-in-out infinite;
+}
+
+.story-atmosphere::before {
+  top: 12%;
+  right: 3%;
+  font-size: 1.1rem;
+}
+
+.story-atmosphere::after {
+  top: 54%;
+  left: -1.2rem;
+  font-size: 0.8rem;
+  animation-delay: -4s;
+}
+
+@keyframes story-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.2; }
+  50% { transform: translate3d(8px, -13px, 0) rotate(18deg); opacity: 0.75; }
 }
 
 .paper-texture {
