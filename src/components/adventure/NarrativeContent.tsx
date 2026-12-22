@@ -5,18 +5,9 @@ export function NarrativeContent({ narrative }: { narrative: string }) {
     .filter(Boolean);
 
   return (
-    <div className="space-y-5 font-reading text-[1.35rem] leading-[1.65] text-foreground/90 sm:text-[1.45rem]">
+    <div className="max-w-2xl space-y-4 font-reading text-[1.12rem] leading-[1.75] text-foreground/90 sm:text-[1.2rem] sm:leading-[1.8]">
       {paragraphs.map((paragraph, index) => (
-        <p
-          key={`${index}-${paragraph.slice(0, 24)}`}
-          className={
-            index === 0
-              ? "first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-6xl first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-terracotta"
-              : undefined
-          }
-        >
-          {paragraph}
-        </p>
+        <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
       ))}
     </div>
   );
