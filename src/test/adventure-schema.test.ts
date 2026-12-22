@@ -47,6 +47,22 @@ describe("Validação da aventura", () => {
     expect(themeSchema.safeParse("a".repeat(301)).success).toBe(false);
   });
 
+  it("rejeita identificadores duplicados que tornariam a decisão ambígua", () => {
+    const scene = makeScene(1);
+    const first = scene.choices[0];
+    if (!first) throw new Error("Fixture sem escolhas");
+    scene.choices = [first, first, first];
+    expect(sceneSchema.safeParse(scene).success).toBe(false);
+  });
+
+  it("valida as cinco cenas de decisão e o único encerramento", () => {
+    for (let number = 1; number <= 6; number++) {
+      expect(sceneSchema.safeParse(makeScene(number)).success).toBe(true);
+      expect(makeScene(number).choices).toHaveLength(number === 6 ? 0 : 3);
+    }
+    expect(sceneSchema.safeParse({ ...makeScene(5), isEnding: true }).success).toBe(false);
+  });
+
   it("exige exatamente três escolhas nas cenas comuns", () => {
     const scene = makeScene(1);
     scene.choices = scene.choices.slice(0, 2);

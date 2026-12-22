@@ -37,7 +37,9 @@ export function ThemeForm({ onStart, isLoading, error }: ThemeFormProps) {
 
     const result = themeSchema.safeParse(theme);
     if (!result.success) {
-      setValidationError(result.error.issues[0]?.message ?? "Dá uma olhada no tema da sua história.");
+      setValidationError(
+        result.error.issues[0]?.message ?? "Dá uma olhada no tema da sua história.",
+      );
       inputRef.current?.focus();
       return;
     }

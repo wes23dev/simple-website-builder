@@ -10,9 +10,9 @@ describe("Campo de tema", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Um vilarejo onde as estrelas desapareceram" }),
     );
-    const input = screen.getByLabelText("Que história você quer viver?");
+    const input = screen.getByLabelText("Qual história tá na sua cabeça?");
     fireEvent.change(input, { target: { value: "  Uma floresta de cartas  " } });
-    fireEvent.click(screen.getByRole("button", { name: "Começar aventura" }));
+    fireEvent.click(screen.getByRole("button", { name: "Criar minha história" }));
 
     expect(onStart).toHaveBeenCalledExactlyOnceWith("Uma floresta de cartas");
   });
@@ -21,7 +21,7 @@ describe("Campo de tema", () => {
     const onStart = vi.fn();
     render(<ThemeForm onStart={onStart} isLoading={false} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Começar aventura" }));
+    fireEvent.click(screen.getByRole("button", { name: "Criar minha história" }));
 
     expect(onStart).not.toHaveBeenCalled();
     expect(screen.getByText("Conte um pouco sobre a história que você quer viver.")).toBeVisible();
@@ -32,7 +32,7 @@ describe("Campo de tema", () => {
     render(<ThemeForm onStart={onStart} isLoading />);
 
     const submit = screen.getByRole("button", {
-      name: "As primeiras páginas estão sendo escritas...",
+      name: "Criando sua história...",
     });
     expect(submit).toBeDisabled();
     fireEvent.click(submit);
