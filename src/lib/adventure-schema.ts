@@ -12,6 +12,7 @@ export const themeSchema = z
 export const choiceSchema = z.object({
   id: z.string().min(1).max(40),
   text: z.string().trim().min(3).max(240),
+  impact: z.string().trim().min(8).max(320),
 });
 
 export const sceneSchema = z
@@ -47,13 +48,10 @@ export const sceneSchema = z
   });
 
 export const choiceRecordSchema = z.object({
-  sceneNumber: z
-    .number()
-    .int()
-    .min(1)
-    .max(TOTAL_SCENES - 1),
+  sceneNumber: z.number().int().min(1).max(TOTAL_SCENES - 1),
   choiceId: z.string().min(1).max(40),
   choiceText: z.string().trim().min(3).max(240),
+  impact: z.string().trim().min(8).max(320),
 });
 
 export const startInputSchema = z.object({
