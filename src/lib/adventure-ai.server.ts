@@ -1,4 +1,4 @@
-import { generateImage, streamResponse } from "@lovable.dev/ai-gateway";
+import { generateImage } from "@lovable.dev/ai-gateway";
 import {
   sceneSchema,
   TOTAL_SCENES,
@@ -6,8 +6,6 @@ import {
   type Scene,
   type IllustrationInput,
 } from "./adventure-schema";
-
-const MODEL = "openai/gpt-6-astra" as const;
 
 const narratorInstructions = `Você é a escritora e narradora do Entrelinhas, uma plataforma brasileira de histórias interativas originais.
 
@@ -113,51 +111,121 @@ function responseJsonSchema(sceneNumber: number) {
   } as const;
 }
 
-async function requestScene(sceneNumber: number, prompt: string): Promise<Scene> {
-  const stream = await streamResponse({
-    model: MODEL,
-    instructions: narratorInstructions,
-    input: [
-      {
-        role: "user",
-        content: [
-          {
-            type: "input_text",
-            text: `${prompt}\n\nRetorne apenas o JSON da cena ${sceneNumber}, seguindo estritamente o schema.`,
-          },
-        ],
-      },
-    ],
-    reasoning: { effort: "low" },
-    max_output_tokens: 6000,
-    text: {
-      format: {
-        type: "json_schema",
-        name: sceneNumber === TOTAL_SCENES ? "entrelinhas_ending" : "entrelinhas_scene",
-        strict: true,
-        schema: responseJsonSchema(sceneNumber),
-      },
-    },
-  });
+function geminiResponseJsonSchema(sceneNumber: number) {
+  const source = responseJsonSchema(sceneNumber);
 
-  let output = "";
-  for await (const event of stream) {
-    if (event.type === "response.output_text.delta") {
-      output += event.delta;
-    } else if (event.type === "response.refusal.done" || event.type === "response.incomplete") {
-      throw new Error("A narradora não conseguiu concluir esta cena.");
+  // Gemini aceita um subconjunto de JSON Schema. Mantemos apenas os campos
+  // estruturais e enums de texto; a validação completa continua no Zod.
+  const simplify = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(simplify);
+    if (!value || typeof value !== "object") return value;
+
+    const schema = value as Record<string, unknown>;
+    const result: Record<string, unknown> = {};
+    if (typeof schema.type === "string") result.type = schema.type;
+    if (schema.type === "string" && Array.isArray(schema.enum)) result.enum = schema.enum;
+    if (schema.required) result.required = schema.required;
+    if (schema.properties && typeof schema.properties === "object") {
+      result.properties = Object.fromEntries(
+        Object.entries(schema.properties as Record<string, unknown>).map(([key, child]) => [
+          key,
+          simplify(child),
+        ]),
+      );
     }
+    if (schema.items) result.items = simplify(schema.items);
+    return result;
+  };
+
+  return simplify(source);
+}
+
+type GeminiErrorPayload = {
+  error?: { message?: string; status?: string; code?: number };
+};
+
+type GeminiResponsePayload = {
+  candidates?: Array<{
+    finishReason?: string;
+    content?: { parts?: Array<{ text?: string }> };
+  }>;
+};
+
+async function requestScene(sceneNumber: number, prompt: string): Promise<Scene> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error(
+      "GEMINI_API_KEY não configurada. Adicione a chave do Google AI Studio aos Secrets do projeto.",
+    );
   }
 
-  if (!output.trim()) {
-    throw new Error("A narradora retornou uma cena vazia.");
+  const response = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: narratorInstructions }] },
+        contents: [
+          {
+            role: "user",
+            parts: [
+              {
+                text: `${prompt}\n\nRetorne apenas o JSON da cena ${sceneNumber}, seguindo estritamente o schema.`,
+              },
+            ],
+          },
+        ],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseJsonSchema: geminiResponseJsonSchema(sceneNumber),
+          maxOutputTokens: 6000,
+          temperature: 0.9,
+        },
+      }),
+    },
+  );
+
+  let payload: GeminiResponsePayload & GeminiErrorPayload;
+  try {
+    payload = (await response.json()) as GeminiResponsePayload & GeminiErrorPayload;
+  } catch {
+    throw new Error("O Gemini retornou uma resposta que não pôde ser lida.");
+  }
+
+  if (!response.ok) {
+    const providerMessage = payload.error?.message?.slice(0, 400);
+    const error = new Error(
+      `Gemini API recusou a geração (HTTP ${response.status})${providerMessage ? `: ${providerMessage}` : "."}`,
+    ) as Error & { code?: string; status?: number };
+    error.name = "GeminiApiError";
+    error.code = payload.error?.status ?? "GEMINI_REQUEST_FAILED";
+    error.status = response.status;
+    throw error;
+  }
+
+  const candidate = payload.candidates?.[0];
+  if (candidate?.finishReason === "MAX_TOKENS") {
+    throw new Error("O Gemini atingiu o limite de saída antes de concluir a cena.");
+  }
+
+  const output = candidate?.content?.parts
+    ?.map((part) => part.text ?? "")
+    .join("")
+    .trim();
+
+  if (!output) {
+    throw new Error("O Gemini não retornou o texto da cena.");
   }
 
   let rawScene: unknown;
   try {
     rawScene = JSON.parse(output);
   } catch {
-    throw new Error("A narradora retornou um formato inválido.");
+    throw new Error("O Gemini retornou um formato inválido.");
   }
 
   const parsed = sceneSchema.safeParse(rawScene);
