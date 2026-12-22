@@ -52,7 +52,7 @@ export function HomePage({ onStart, isLoading, error }: HomePageProps) {
               Sua próxima história começa com uma <em className="font-normal text-primary">escolha.</em>
             </h1>
             <p className="mt-6 max-w-lg font-sans text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Crie um mundo, conheça personagens e decida o que acontece. Aqui, você não só lê a história: você faz parte dela.
+              Crie um mundo, conheça personagens e decida o que acontece. Aqui, você não só lê a história: você faz parte dela. Romance, diversidade, drama e mistério cabem na mesma história.
             </p>
             <div className="mt-5 flex flex-wrap gap-2" aria-label="Gêneros disponíveis">
               {genres.map((genre) => (
