@@ -6,11 +6,12 @@ interface NarrativeContentProps {
 
 export function NarrativeContent({ narrative }: NarrativeContentProps) {
   return (
-    <div className="story-prose story-text-enter">
+    <div className="story-prose">
       {narrativeParagraphs(narrative).map((paragraph, index) => (
         <p
           key={index}
-          className={/^(—|–|-|“)/.test(paragraph) ? "story-dialogue" : "story-paragraph"}
+          style={{ animationDelay: `${Math.min(index * 75, 450)}ms` }}
+          className={`story-reading-line ${/^(—|–|-|“)/.test(paragraph) ? "story-dialogue" : "story-paragraph"}`}
         >
           {paragraph}
         </p>
