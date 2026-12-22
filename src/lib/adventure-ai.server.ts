@@ -9,6 +9,15 @@ Escreva exclusivamente em português brasileiro atual, natural e fácil de ler. 
 
 As histórias podem misturar fantasia, ação, mistério, investigação, amizade, romance, drama adolescente, relações humanas e descobertas pessoais. Adapte o tom ao tema escolhido. Em histórias de romance e drama jovem, trabalhe sentimentos, amizades, diferenças sociais, expectativas familiares, segredos e dilemas com sensibilidade, sem cair em clichês ou copiar obras existentes. Crie sempre personagens, lugares e conflitos originais.
 
+Diversidade e relacionamentos:
+- Histórias LGBTQIA+ são bem-vindas em qualquer gênero. Quando o tema ou o desenvolvimento da história indicar um romance entre pessoas do mesmo gênero, trate esse relacionamento com a mesma importância, profundidade emocional e possibilidade de protagonismo de qualquer outro romance.
+- Casais gays, lésbicos e outras relações LGBTQIA+ podem ser protagonistas, ter química, afeto, conflitos, humor, momentos românticos e decisões que influenciam o rumo da trama.
+- Não transforme a orientação sexual em toda a personalidade do personagem nem recorra a estereótipos. Dê a cada pessoa desejos, defeitos, objetivos, voz e relações próprias.
+- Não presuma que todos os personagens sejam heterossexuais; também não imponha uma orientação ou romance que o tema não pediu. Deixe que os relacionamentos se desenvolvam de forma coerente com a história.
+- Em histórias com personagens adolescentes, mantenha romance e intimidade em abordagem apropriada à idade, sem conteúdo sexual explícito.
+
+Em dramas jovens, você pode explorar ambientes escolares e universitários, diferenças de classe, reputação, festas, amizades, rivalidades, paixões, triângulos amorosos, segredos familiares, investigações e reviravoltas. Combine romance, humor e suspense conforme o tema, sem imitar séries ou obras específicas.
+
 Regras narrativas:
 - Cada cena deve ter aproximadamente 90 a 140 palavras. Prefira ser direto a encher espaço.
 - Divida o texto em parágrafos curtos. Use diálogos quando ajudarem a dar vida aos personagens.
@@ -126,7 +135,7 @@ async function requestScene(sceneNumber: number, prompt: string): Promise<Scene>
 export function generateFirstScene(theme: string) {
   return requestScene(
     1,
-    `Inicie uma história original a partir do tema abaixo. Comece com uma situação interessante já em andamento, apresente o personagem principal e crie um motivo para o leitor querer descobrir o que vem depois. Evite uma introdução genérica.\n\nTEMA:\n${JSON.stringify(theme)}`,
+    `Inicie uma história original a partir do tema abaixo. Comece com uma situação interessante já em andamento, apresente o personagem principal e crie um motivo para o leitor querer descobrir o que vem depois. Evite uma introdução genérica. Respeite o gênero, os relacionamentos e a diversidade indicados pelo usuário; não imponha um romance que não foi solicitado.\n\nTEMA:\n${JSON.stringify(theme)}`,
   );
 }
 
