@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiAdventureContinueRouteImport } from './routes/api/adventure/continue'
+import { Route as ApiAdventureIllustrationRouteImport } from './routes/api/adventure/illustration'
 import { Route as ApiAdventureStartRouteImport } from './routes/api/adventure/start'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,12 @@ const ApiAdventureContinueRoute = ApiAdventureContinueRouteImport.update({
   path: '/api/adventure/continue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdventureIllustrationRoute =
+  ApiAdventureIllustrationRouteImport.update({
+    id: '/api/adventure/illustration',
+    path: '/api/adventure/illustration',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiAdventureStartRoute = ApiAdventureStartRouteImport.update({
   id: '/api/adventure/start',
   path: '/api/adventure/start',
@@ -32,30 +39,47 @@ const ApiAdventureStartRoute = ApiAdventureStartRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/adventure/continue': typeof ApiAdventureContinueRoute
+  '/api/adventure/illustration': typeof ApiAdventureIllustrationRoute
   '/api/adventure/start': typeof ApiAdventureStartRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/adventure/continue': typeof ApiAdventureContinueRoute
+  '/api/adventure/illustration': typeof ApiAdventureIllustrationRoute
   '/api/adventure/start': typeof ApiAdventureStartRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/api/adventure/continue': typeof ApiAdventureContinueRoute
+  '/api/adventure/illustration': typeof ApiAdventureIllustrationRoute
   '/api/adventure/start': typeof ApiAdventureStartRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/adventure/continue' | '/api/adventure/start'
+  fullPaths:
+    | '/'
+    | '/api/adventure/continue'
+    | '/api/adventure/illustration'
+    | '/api/adventure/start'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/adventure/continue' | '/api/adventure/start'
-  id: '__root__' | '/' | '/api/adventure/continue' | '/api/adventure/start'
+  to:
+    | '/'
+    | '/api/adventure/continue'
+    | '/api/adventure/illustration'
+    | '/api/adventure/start'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/adventure/continue'
+    | '/api/adventure/illustration'
+    | '/api/adventure/start'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApiAdventureContinueRoute: typeof ApiAdventureContinueRoute
+  ApiAdventureIllustrationRoute: typeof ApiAdventureIllustrationRoute
   ApiAdventureStartRoute: typeof ApiAdventureStartRoute
 }
 
@@ -75,6 +99,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdventureContinueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/adventure/illustration': {
+      id: '/api/adventure/illustration'
+      path: '/api/adventure/illustration'
+      fullPath: '/api/adventure/illustration'
+      preLoaderRoute: typeof ApiAdventureIllustrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/adventure/start': {
       id: '/api/adventure/start'
       path: '/api/adventure/start'
@@ -88,6 +119,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiAdventureContinueRoute: ApiAdventureContinueRoute,
+  ApiAdventureIllustrationRoute: ApiAdventureIllustrationRoute,
   ApiAdventureStartRoute: ApiAdventureStartRoute,
 }
 export const routeTree = rootRouteImport
