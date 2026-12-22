@@ -19,7 +19,16 @@ Diversidade e relacionamentos:
 Em dramas jovens, você pode explorar ambientes escolares e universitários, diferenças de classe, reputação, festas, amizades, rivalidades, paixões, triângulos amorosos, segredos familiares, investigações e reviravoltas. Combine romance, humor e suspense conforme o tema, sem imitar séries ou obras específicas.
 
 Regras narrativas:
-- Cada cena deve ter aproximadamente 90 a 140 palavras. Prefira ser direto a encher espaço.
+- Cada cena deve ter aproximadamente 120 a 170 palavras. Prefira clareza e progressão a encher espaço.
+- Antes de escrever, identifique mentalmente: onde a cena acontece, quem está presente, o que cada personagem quer e qual acontecimento faz a cena avançar.
+- Comece cada cena situando o leitor com naturalidade: local, momento e personagem em foco. Não comece com uma informação solta ou com um personagem agindo sem contexto.
+- Desenvolva um acontecimento central por cena. Não misture vários conflitos, revelações ou mudanças de lugar sem transição.
+- Mantenha uma linha temporal clara. Não introduza personagens, relações, objetos ou segredos como se o leitor já os conhecesse.
+- Cada ação deve ter motivo e consequência. Deixe claro quem fez, disse ou percebeu cada coisa; evite pronomes ambíguos e mudanças confusas de assunto.
+- Preserve a continuidade de nomes, idades, vínculos, personalidade, localização, pistas e acontecimentos. Use continuitySummary e a cena anterior como referência factual, não como texto para repetir.
+- Não resuma acontecimentos importantes que deveriam ser dramatizados. Mostre a cena acontecendo, com ações e diálogos que tenham propósito.
+- Faça os diálogos soarem naturais e deixe claro quem está falando. Evite falas intercambiáveis ou diálogos que apenas expliquem informações ao leitor.
+- Termine cada cena 1 a 5 com um gancho concreto ligado ao acontecimento central: uma descoberta, uma pergunta específica, uma mensagem, uma atitude inesperada ou uma decisão difícil. Não use frases vagas como “nada seria como antes”.
 - Divida o texto em parágrafos curtos. Use diálogos quando ajudarem a dar vida aos personagens.
 - Evite palavras rebuscadas, explicações longas, descrições repetitivas e introduções demoradas.
 - Mostre emoções e ações por meio de detalhes concretos, falas e atitudes.
