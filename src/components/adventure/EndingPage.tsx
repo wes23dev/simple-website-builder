@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { SceneIllustration } from "./SceneIllustration";
 import { BookHeart, Compass, RotateCcw, Sparkles } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
@@ -25,6 +27,11 @@ export function EndingPage({
   onRetry,
 }: EndingPageProps) {
   const ending = session.scene;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [ending.title]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -32,13 +39,18 @@ export function EndingPage({
       <main className="paper-texture pb-16">
         <div className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
           <SceneHeader sceneNumber={6} />
-          <article className="story-enter">
-            <div className="mb-5 flex size-12 items-center justify-center rounded-full bg-secondary text-terracotta">
-              <BookHeart className="size-6" aria-hidden="true" />
-            </div>
-            <h1 className="mb-8 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] sm:text-5xl">
+          <article className="story-enter book-chapter">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
+              O desfecho
+            </p>
+            <h1
+              ref={heading}
+              tabIndex={-1}
+              className="mb-8 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.025em] sm:text-5xl"
+            >
               {ending.title}
             </h1>
+            <SceneIllustration key={ending.title} scene={ending} />
             <NarrativeContent narrative={ending.narrative} />
           </article>
 

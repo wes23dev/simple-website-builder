@@ -15,6 +15,20 @@ export const choiceSchema = z.object({
   impact: z.string().trim().min(8).max(320),
 });
 
+export const illustrationSchema = z.object({
+  setting: z.enum(["forest", "village", "interior", "school", "city", "waterside"]),
+  motif: z.enum(["letter", "key", "light", "flower", "mirror"]),
+  caption: z.string().trim().min(8).max(240),
+  presentCharacters: z.array(z.string().trim().min(1).max(180)).max(6),
+});
+
+export const illustrationInputSchema = z.object({
+  sceneNumber: z.number().int().min(1).max(TOTAL_SCENES),
+  title: z.string().trim().min(2).max(140),
+  narrative: z.string().trim().min(40).max(7000),
+  illustration: illustrationSchema.optional(),
+});
+
 export const sceneSchema = z
   .object({
     sceneNumber: z.number().int().min(1).max(TOTAL_SCENES),
@@ -25,6 +39,7 @@ export const sceneSchema = z
     clues: z.array(z.string().trim().min(1).max(240)).max(24),
     choices: z.array(choiceSchema),
     isEnding: z.boolean(),
+    illustration: illustrationSchema.optional(),
   })
   .superRefine((scene, ctx) => {
     const shouldBeEnding = scene.sceneNumber === TOTAL_SCENES;
@@ -34,6 +49,14 @@ export const sceneSchema = z
         code: "custom",
         path: ["isEnding"],
         message: "O encerramento deve acontecer somente na sexta cena.",
+      });
+    }
+
+    if (new Set(scene.choices.map((choice) => choice.id)).size !== scene.choices.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["choices"],
+        message: "Cada escolha deve ter um identificador diferente.",
       });
     }
 
@@ -48,7 +71,11 @@ export const sceneSchema = z
   });
 
 export const choiceRecordSchema = z.object({
-  sceneNumber: z.number().int().min(1).max(TOTAL_SCENES - 1),
+  sceneNumber: z
+    .number()
+    .int()
+    .min(1)
+    .max(TOTAL_SCENES - 1),
   choiceId: z.string().min(1).max(40),
   choiceText: z.string().trim().min(3).max(240),
   impact: z.string().trim().min(8).max(320),
@@ -108,3 +135,5 @@ export type Scene = z.infer<typeof sceneSchema>;
 export type ChoiceRecord = z.infer<typeof choiceRecordSchema>;
 export type StartInput = z.infer<typeof startInputSchema>;
 export type ContinueInput = z.infer<typeof continueInputSchema>;
+
+export type IllustrationInput = z.infer<typeof illustrationInputSchema>;

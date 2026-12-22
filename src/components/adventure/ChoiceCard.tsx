@@ -15,7 +15,7 @@ export function ChoiceCard({ choice, index, disabled, onChoose }: ChoiceCardProp
       data-testid={`choice-${choice.id}`}
       disabled={disabled}
       onClick={() => onChoose(choice.id)}
-      className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border border-border bg-card px-4 py-4 text-left shadow-[0_10px_25px_-24px_var(--shadow-story)] transition-all hover:-translate-y-0.5 hover:border-primary/55 hover:bg-secondary/35 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-55 sm:px-5 sm:py-5"
+      className="story-choice group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border border-border bg-card px-4 py-4 text-left shadow-[0_10px_25px_-24px_var(--shadow-story)] transition-all hover:-translate-y-0.5 hover:border-primary/55 hover:bg-secondary/35 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-55 sm:px-5 sm:py-5"
     >
       <span className="flex size-8 items-center justify-center rounded-full bg-secondary font-display text-sm font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
         {String(index + 1).padStart(2, "0")}

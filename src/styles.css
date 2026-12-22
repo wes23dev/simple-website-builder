@@ -161,22 +161,79 @@
   animation: story-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.book-chapter h1 {
+  scroll-margin-top: 2rem;
+  outline: none;
+}
+
+.story-prose {
+  max-width: 58ch;
+  margin-inline: auto;
+  font-family: var(--font-reading);
+  font-size: 1.4rem;
+  line-height: 1.65;
+  color: var(--foreground);
+  overflow-wrap: break-word;
+}
+
 .story-prose p {
+  margin: 0;
   text-wrap: pretty;
 }
 
-.story-opening::first-letter {
-  float: left;
-  margin: 0.08em 0.12em 0 0;
-  color: var(--terracotta);
-  font-family: var(--font-display);
-  font-size: 3.4em;
-  font-weight: 600;
-  line-height: 0.78;
+.story-prose p + p {
+  margin-top: 1.35em;
 }
 
-.story-dialogue {
-  text-wrap: pretty;
+.story-prose .story-dialogue {
+  border-left: 2px solid color-mix(in oklab, var(--terracotta) 55%, transparent);
+  padding: 0.2em 0 0.2em 1em;
+  font-style: italic;
+}
+
+.scene-illustration {
+  margin: 0 0 2.75rem;
+}
+.scene-art-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  aspect-ratio: 18 / 7;
+  background: var(--secondary);
+}
+.scene-symbolic-art,
+.scene-generated-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.scene-image-pending {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.story-image-enter {
+  animation: story-enter 600ms ease-out both;
+}
+.story-text-enter {
+  animation: story-enter 700ms 100ms ease-out both;
+}
+.story-choice {
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.story-choice:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+@media (min-width: 640px) {
+  .story-prose {
+    font-size: 1.5rem;
+    line-height: 1.7;
+  }
 }
 
 .story-atmosphere {
@@ -210,12 +267,22 @@
 }
 
 @keyframes story-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.2; }
-  50% { transform: translate3d(8px, -13px, 0) rotate(18deg); opacity: 0.75; }
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(8px, -13px, 0) rotate(18deg);
+    opacity: 0.75;
+  }
 }
 
 .paper-texture {
-  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 4%, transparent) 0.6px, transparent 0.6px);
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 4%, transparent) 0.6px,
+    transparent 0.6px
+  );
   background-size: 8px 8px;
 }
 
