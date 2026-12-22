@@ -7,10 +7,10 @@ import { MAX_THEME_LENGTH, themeSchema } from "@/lib/adventure-schema";
 export const THEME_INPUT_ID = "tema-da-historia";
 
 const suggestions = [
+  "Um internato de elite, um romance inesperado e muitos segredos",
   "Um vilarejo onde as estrelas desapareceram",
-  "A floresta que guarda cartas do passado",
+  "Duas pessoas que se aproximam durante uma viagem de verão",
   "Uma biblioteca onde os livros mudam de história",
-  "Uma amizade inesperada durante uma viagem misteriosa",
 ];
 
 interface ThemeFormProps {
@@ -36,7 +36,7 @@ export function ThemeForm({ onStart, isLoading, error }: ThemeFormProps) {
 
     const result = themeSchema.safeParse(theme);
     if (!result.success) {
-      setValidationError(result.error.issues[0]?.message ?? "Revise o tema da sua história.");
+      setValidationError(result.error.issues[0]?.message ?? "Dá uma olhada no tema da sua história.");
       inputRef.current?.focus();
       return;
     }
@@ -56,7 +56,7 @@ export function ThemeForm({ onStart, isLoading, error }: ThemeFormProps) {
           htmlFor={THEME_INPUT_ID}
           className="mb-3 block font-sans text-sm font-semibold text-foreground"
         >
-          Que história você quer viver?
+          Qual história tá na sua cabeça?
         </label>
         <Textarea
           ref={inputRef}
@@ -71,12 +71,12 @@ export function ThemeForm({ onStart, isLoading, error }: ThemeFormProps) {
           disabled={isLoading}
           aria-describedby="theme-help theme-error"
           aria-invalid={Boolean(validationError)}
-          placeholder="Ex.: Uma pequena cidade onde as memórias começam a desaparecer..."
+          placeholder="Pode ser um romance, um mistério, uma aventura..."
           className="min-h-24 resize-none border-0 bg-secondary/45 px-4 py-3 font-sans text-base leading-relaxed shadow-none placeholder:text-muted-foreground/75 focus-visible:ring-2 focus-visible:ring-primary/35"
         />
         <div className="mt-2 flex items-start justify-between gap-3 px-1 text-xs">
           <p id="theme-help" className="text-muted-foreground">
-            Um lugar, um mistério ou apenas uma faísca de ideia.
+            Não precisa escrever muito. Uma ideia já basta.
           </p>
           <span
             className="shrink-0 tabular-nums text-muted-foreground"
@@ -109,11 +109,11 @@ export function ThemeForm({ onStart, isLoading, error }: ThemeFormProps) {
           {isLoading ? (
             <>
               <LoaderCircle className="animate-spin" aria-hidden="true" />
-              As primeiras páginas estão sendo escritas...
+              Criando sua história...
             </>
           ) : (
             <>
-              Começar aventura
+              Criar minha história
               <ArrowRight aria-hidden="true" />
             </>
           )}
@@ -123,7 +123,7 @@ export function ThemeForm({ onStart, isLoading, error }: ThemeFormProps) {
       <div className="mt-5">
         <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           <Sparkles className="size-3.5 text-terracotta" aria-hidden="true" />
-          Ou comece com uma faísca
+          Sem ideia? Comece por aqui
         </p>
         <div className="flex flex-wrap gap-2">
           {suggestions.map((suggestion) => (
