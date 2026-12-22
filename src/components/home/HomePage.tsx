@@ -1,4 +1,4 @@
-import { BookOpen, GitBranch, Leaf, WandSparkles } from "lucide-react";
+import { BookOpen, GitBranch, Heart, Leaf, WandSparkles } from "lucide-react";
 import heroImage from "@/assets/paisagem-entrelinhas.png.asset.json";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeForm, THEME_INPUT_ID } from "./ThemeForm";
@@ -9,24 +9,26 @@ interface HomePageProps {
   error?: string;
 }
 
+const genres = ["Fantasia", "Romance", "Mistério", "Drama", "Aventura"];
+
 const steps = [
   {
     icon: WandSparkles,
     number: "01",
-    title: "Imagine um mundo",
-    text: "Dê uma ideia inicial e veja ela ganhar personagens, pistas e possibilidades.",
+    title: "Imagine",
+    text: "Vale uma ideia, um sonho ou aquele plot que não sai da sua cabeça.",
   },
   {
     icon: GitBranch,
     number: "02",
-    title: "Escolha seu caminho",
-    text: "A cada cena, três decisões colocam a história em uma direção diferente.",
+    title: "Faça escolhas",
+    text: "Você decide o que fazer. E cada escolha muda o rumo da história.",
   },
   {
     icon: BookOpen,
     number: "03",
-    title: "Descubra seu final",
-    text: "Em seis cenas, suas escolhas se encontram em um desfecho só seu.",
+    title: "Viva o final",
+    text: "Chegue ao desfecho de uma aventura que tem a sua cara.",
   },
 ];
 
@@ -42,17 +44,26 @@ export function HomePage({ onStart, isLoading, error }: HomePageProps) {
       <main>
         <section className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16 lg:px-12 lg:pb-20 lg:pt-14">
           <div className="relative z-10 max-w-2xl">
-            <div className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              <Leaf className="size-4" aria-hidden="true" />
-              Histórias que você ajuda a escrever
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-3.5 py-2 text-xs font-semibold text-primary">
+              <Heart className="size-3.5" aria-hidden="true" />
+              Sua imaginação, suas regras
             </div>
-            <h1 className="max-w-xl font-display text-[3.25rem] font-medium leading-[0.94] tracking-[-0.045em] text-foreground sm:text-6xl lg:text-[4.6rem]">
-              Existem histórias que <em className="font-normal text-primary">esperam</em> para ser
-              descobertas.
+            <h1 className="max-w-xl font-display text-[3.25rem] font-semibold leading-[0.96] tracking-[-0.045em] text-foreground sm:text-6xl lg:text-[4.6rem]">
+              Sua próxima história começa com uma <em className="font-normal text-primary">escolha.</em>
             </h1>
             <p className="mt-6 max-w-lg font-sans text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Imagine um mundo. Escolha seu caminho. Descubra até onde sua história pode chegar.
+              Crie um mundo, conheça personagens e decida o que acontece. Aqui, você não só lê a história: você faz parte dela.
             </p>
+            <div className="mt-5 flex flex-wrap gap-2" aria-label="Gêneros disponíveis">
+              {genres.map((genre) => (
+                <span
+                  key={genre}
+                  className="rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground"
+                >
+                  {genre}
+                </span>
+              ))}
+            </div>
             <ThemeForm onStart={onStart} isLoading={isLoading} {...(error ? { error } : {})} />
           </div>
 
@@ -70,9 +81,9 @@ export function HomePage({ onStart, isLoading, error }: HomePageProps) {
                 height={1440}
                 fetchPriority="high"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/65 to-transparent px-7 pb-7 pt-24">
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-foreground/70 to-transparent px-7 pb-7 pt-24">
                 <p className="max-w-xs font-display text-2xl italic leading-tight text-background">
-                  “Toda grande aventura começa com um pequeno sim.”
+                  “E se a próxima escolha mudasse tudo?”
                 </p>
               </div>
             </div>
@@ -80,8 +91,8 @@ export function HomePage({ onStart, isLoading, error }: HomePageProps) {
               <p className="font-display text-3xl font-semibold leading-none text-terracotta">
                 6 cenas
               </p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                Finais que você constrói
+              <p className="mt-1 text-xs font-medium text-muted-foreground">
+                Uma aventura do seu jeito
               </p>
             </div>
           </div>
@@ -117,7 +128,7 @@ export function HomePage({ onStart, isLoading, error }: HomePageProps) {
         </section>
       </main>
       <footer className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-5 py-7 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-        <p>Entrelinhas · Cada escolha escreve um novo caminho.</p>
+        <p>Entrelinhas · Sua história, suas escolhas.</p>
         <p>Histórias originais criadas com inteligência artificial.</p>
       </footer>
     </div>
