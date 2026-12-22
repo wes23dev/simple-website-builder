@@ -63,9 +63,9 @@ function responseJsonSchema(sceneNumber: number) {
     additionalProperties: false,
     properties: {
       sceneNumber: { type: "integer", const: sceneNumber },
-      title: { type: "string" },
-      narrative: { type: "string" },
-      continuitySummary: { type: "string" },
+      title: { type: "string", minLength: 2, maxLength: 140 },
+      narrative: { type: "string", minLength: 40, maxLength: 7000 },
+      continuitySummary: { type: "string", minLength: 10, maxLength: 7000 },
       illustration: {
         type: "object",
         additionalProperties: false,
@@ -75,13 +75,13 @@ function responseJsonSchema(sceneNumber: number) {
             enum: ["forest", "village", "interior", "school", "city", "waterside"],
           },
           motif: { type: "string", enum: ["letter", "key", "light", "flower", "mirror"] },
-          caption: { type: "string" },
-          presentCharacters: { type: "array", maxItems: 6, items: { type: "string" } },
+          caption: { type: "string", minLength: 8, maxLength: 240 },
+          presentCharacters: { type: "array", maxItems: 6, items: { type: "string", minLength: 1, maxLength: 180 } },
         },
         required: ["setting", "motif", "caption", "presentCharacters"],
       },
-      characters: { type: "array", items: { type: "string" } },
-      clues: { type: "array", items: { type: "string" } },
+      characters: { type: "array", maxItems: 24, items: { type: "string", minLength: 1, maxLength: 180 } },
+      clues: { type: "array", maxItems: 24, items: { type: "string", minLength: 1, maxLength: 240 } },
       choices: {
         type: "array",
         minItems: isEnding ? 0 : 3,
@@ -91,8 +91,8 @@ function responseJsonSchema(sceneNumber: number) {
           additionalProperties: false,
           properties: {
             id: { type: "string", enum: ["choice_1", "choice_2", "choice_3"] },
-            text: { type: "string" },
-            impact: { type: "string" },
+            text: { type: "string", minLength: 3, maxLength: 240 },
+            impact: { type: "string", minLength: 8, maxLength: 320 },
           },
           required: ["id", "text", "impact"],
         },
@@ -161,8 +161,17 @@ async function requestScene(sceneNumber: number, prompt: string): Promise<Scene>
   }
 
   const parsed = sceneSchema.safeParse(rawScene);
-  if (!parsed.success || parsed.data.sceneNumber !== sceneNumber) {
-    throw new Error("A cena não passou na validação de estrutura e continuidade.");
+  if (!parsed.success) {
+    const details = parsed.error.issues
+      .map((issue) => `${issue.path.join(".") || "scene"}: ${issue.message}`)
+      .join("; ");
+    throw new Error(`SCENE_VALIDATION_FAILED: ${details}`);
+  }
+
+  if (parsed.data.sceneNumber !== sceneNumber) {
+    throw new Error(
+      `SCENE_NUMBER_MISMATCH: esperado ${sceneNumber}, recebido ${parsed.data.sceneNumber}.`,
+    );
   }
 
   return parsed.data;
