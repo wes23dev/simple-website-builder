@@ -62,7 +62,7 @@ function responseJsonSchema(sceneNumber: number) {
     type: "object",
     additionalProperties: false,
     properties: {
-      sceneNumber: { type: "integer", const: sceneNumber },
+      sceneNumber: { type: "integer", enum: [sceneNumber] },
       title: { type: "string", minLength: 2, maxLength: 140 },
       narrative: { type: "string", minLength: 40, maxLength: 7000 },
       continuitySummary: { type: "string", minLength: 10, maxLength: 7000 },
@@ -97,7 +97,7 @@ function responseJsonSchema(sceneNumber: number) {
           required: ["id", "text", "impact"],
         },
       },
-      isEnding: { type: "boolean", const: isEnding },
+      isEnding: { type: "boolean", enum: [isEnding] },
     },
     required: [
       "sceneNumber",
