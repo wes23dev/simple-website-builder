@@ -15,9 +15,9 @@ function makeScene(sceneNumber: number): Scene {
     choices: isEnding
       ? []
       : [
-          { id: "choice_1", text: "Investigar a luz da estação." },
-          { id: "choice_2", text: "Conversar com os moradores." },
-          { id: "choice_3", text: "Seguir pela floresta." },
+          { id: "choice_1", text: "Investigar a luz da estação.", impact: "Descobrir uma pista, mas chamar a atenção de alguém." },
+          { id: "choice_2", text: "Conversar com os moradores.", impact: "Ganhar a confiança dos moradores e ouvir um rumor." },
+          { id: "choice_3", text: "Seguir pela floresta.", impact: "Chegar a um local isolado e perder contato com o grupo." },
         ],
     isEnding,
   };
@@ -36,7 +36,7 @@ describe("Estado da aventura", () => {
     const second = advanceAdventureSession(first, "choice_2", makeScene(2));
     expect(second.scene.sceneNumber).toBe(2);
     expect(second.history).toEqual([
-      { sceneNumber: 1, choiceId: "choice_2", choiceText: "Conversar com os moradores." },
+      { sceneNumber: 1, choiceId: "choice_2", choiceText: "Conversar com os moradores.", impact: "Ganhar a confiança dos moradores e ouvir um rumor." },
     ]);
   });
 
