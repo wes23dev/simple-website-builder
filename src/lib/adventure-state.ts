@@ -48,6 +48,7 @@ export function advanceAdventureSession(
     sceneNumber: currentScene.sceneNumber,
     choiceId: selectedChoice.id,
     choiceText: selectedChoice.text,
+    impact: selectedChoice.impact,
   };
 
   return {
