@@ -125,6 +125,8 @@ function geminiResponseJsonSchema(sceneNumber: number) {
     if (typeof schema.type === "string") result.type = schema.type;
     if (schema.type === "string" && Array.isArray(schema.enum)) result.enum = schema.enum;
     if (schema.required) result.required = schema.required;
+    if (typeof schema.minItems === "number") result.minItems = schema.minItems;
+    if (typeof schema.maxItems === "number") result.maxItems = schema.maxItems;
     if (schema.properties && typeof schema.properties === "object") {
       result.properties = Object.fromEntries(
         Object.entries(schema.properties as Record<string, unknown>).map(([key, child]) => [
