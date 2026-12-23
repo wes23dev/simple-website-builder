@@ -189,7 +189,6 @@ async function requestScene(sceneNumber: number, prompt: string): Promise<Scene>
           responseMimeType: "application/json",
           responseJsonSchema: geminiResponseJsonSchema(sceneNumber),
           maxOutputTokens: 6000,
-          temperature: 0.9,
         },
       }),
     },
