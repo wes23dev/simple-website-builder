@@ -1,4 +1,5 @@
 import { generateImage } from "@lovable.dev/ai-gateway";
+import { env as cloudflareEnv } from "cloudflare:workers";
 import {
   sceneSchema,
   TOTAL_SCENES,
@@ -154,7 +155,10 @@ type GeminiResponsePayload = {
 };
 
 async function requestScene(sceneNumber: number, prompt: string): Promise<Scene> {
-  const apiKey = process.env.GEMINI_API_KEY;
+  // Cloudflare Workers inject secrets through the per-request env binding.
+  // Keep process.env as a fallback for local Node-based development.
+  const workerEnv = cloudflareEnv as unknown as { GEMINI_API_KEY?: string };
+  const apiKey = workerEnv.GEMINI_API_KEY ?? process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error(
       "GEMINI_API_KEY não configurada. Adicione a chave do Google AI Studio aos Secrets do projeto.",
